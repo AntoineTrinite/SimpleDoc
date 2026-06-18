@@ -1,0 +1,36 @@
+{
+  "name": "simpledoc",
+  "version": "1.0.0",
+  "description": "Local documentation manager",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-packager . SimpleDoc --platform=win32 --arch=x64 --out=dist --overwrite --icon=assets/icon.png --ignore=dist"
+  },
+  "dependencies": {
+    "marked": "^4.3.0"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3",
+    "electron-packager": "^17.1.2"
+  },
+  "build": {
+    "appId": "com.simpledoc.app",
+    "productName": "SimpleDoc",
+    "icon": "assets/icon.png",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "assets/**",
+      "node_modules/marked/**"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "assets/icon.png",
+      "signingHashAlgorithms": null,
+      "sign": null
+    }
+  }
+}

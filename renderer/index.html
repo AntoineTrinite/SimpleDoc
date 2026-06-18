@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimpleDoc</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── Top bar ─────────────────────────────────────────────────── -->
+  <header id="topbar">
+    <div class="topbar-brand">
+      <svg class="brand-icon" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="8" width="120" height="144" rx="10" fill="#eae4f8"/>
+        <path d="M36 72 Q60 40 100 56" stroke="#c090e0" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M80 56 Q110 36 124 52" stroke="#c090e0" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="40" cy="68" r="13" fill="#ff6080"/><circle cx="40" cy="68" r="5" fill="#eae4f8"/>
+        <circle cx="68" cy="44" r="13" fill="#ff6080"/><circle cx="68" cy="44" r="5" fill="#eae4f8"/>
+        <circle cx="98" cy="52" r="13" fill="#ff6080"/><circle cx="98" cy="52" r="5" fill="#eae4f8"/>
+        <circle cx="120" cy="46" r="10" fill="#ff6080"/><circle cx="120" cy="46" r="4" fill="#eae4f8"/>
+        <line x1="36" y1="96" x2="124" y2="96" stroke="#c8b8e8" stroke-width="6" stroke-linecap="round"/>
+        <line x1="36" y1="116" x2="124" y2="116" stroke="#c8b8e8" stroke-width="6" stroke-linecap="round"/>
+        <line x1="36" y1="136" x2="88" y2="136" stroke="#c8b8e8" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">SimpleDoc</span>
+    </div>
+    <div class="topbar-actions">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="search" type="text" placeholder="Search projects…" autocomplete="off" spellcheck="false">
+      </div>
+      <button id="btn-add-project" class="btn-primary">
+        <span>+</span> New Project
+      </button>
+      <div class="win-controls">
+        <button class="win-btn" id="btn-min" title="Minimize">&#8211;</button>
+        <button class="win-btn" id="btn-max" title="Maximize">&#9633;</button>
+        <button class="win-btn win-close" id="btn-close" title="Close">&#10005;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main content ────────────────────────────────────────────── -->
+  <main id="main">
+    <div id="projects-list"></div>
+  </main>
+
+  <!-- ── Editor overlay ─────────────────────────────────────────── -->
+  <div id="editor-overlay" class="hidden">
+    <div id="editor-modal">
+      <div id="editor-head">
+        <div id="editor-title-wrap">
+          <h2 id="editor-title"></h2>
+          <span id="editor-badge" class="badge-unsaved hidden">unsaved</span>
+        </div>
+        <div id="editor-controls">
+          <div id="editor-tabs">
+            <button class="etab active" data-mode="split">Split</button>
+            <button class="etab" data-mode="edit">Edit</button>
+            <button class="etab" data-mode="preview">Preview</button>
+          </div>
+          <button id="editor-save" class="btn-primary btn-save">Save</button>
+          <button id="editor-close" class="btn-icon" title="Close (Esc)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="editor-body" data-mode="split">
+        <textarea id="editor-textarea" spellcheck="false" placeholder="Start writing in Markdown…"></textarea>
+        <div id="editor-divider"></div>
+        <div id="editor-preview" class="md-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Custom context menu ────────────────────────────────────── -->
+  <div id="ctx-menu" class="hidden">
+    <button class="ctx-item" data-action="pin" id="ctx-pin-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="12" y1="17" x2="12" y2="22"/>
+        <path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/>
+      </svg>
+      <span id="ctx-pin-label">Pin</span>
+    </button>
+    <button class="ctx-item" data-action="rename">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+      </svg>
+      Rename
+    </button>
+    <div class="ctx-separator"></div>
+    <button class="ctx-item ctx-danger" data-action="delete">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="3 6 5 6 21 6"/>
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+        <path d="M10 11v6"/><path d="M14 11v6"/>
+        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+      </svg>
+      Delete
+    </button>
+  </div>
+
+  <!-- ── Inline dialog ──────────────────────────────────────────── -->
+  <div id="dialog-overlay" class="hidden">
+    <div id="dialog">
+      <h3 id="dialog-title"></h3>
+      <input id="dialog-input" type="text" autocomplete="off" spellcheck="false">
+      <p id="dialog-error" class="dialog-error hidden"></p>
+      <div class="dialog-actions">
+        <button id="dialog-cancel" class="btn-ghost">Cancel</button>
+        <button id="dialog-confirm" class="btn-primary">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../node_modules/marked/marked.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
